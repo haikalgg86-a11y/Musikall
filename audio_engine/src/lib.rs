@@ -1,5 +1,5 @@
-use std::{ffi::{c_char, CStr, CString}, fs::File, path::Path};
-use symphonia::core::{audio::{AudioBufferRef, SampleBuffer}, codecs::{Decoder as SymphoniaDecoder, DecoderOptions}, errors::Error, formats::{FormatOptions, FormatReader}, io::MediaSourceStream, meta::MetadataOptions, probe::Hint};
+use std::{ffi::{c_char, CStr}, fs::File, path::Path};
+use symphonia::core::{audio::SampleBuffer, codecs::{Decoder as SymphoniaDecoder, DecoderOptions}, errors::Error, formats::{FormatOptions, FormatReader}, io::MediaSourceStream, meta::MetadataOptions, probe::Hint};
 
 pub mod ring_buffer;
 
@@ -20,7 +20,7 @@ pub extern "C" fn decoder_open(path: *const c_char) -> *mut DecoderHandle {
         let mut hint = Hint::new();
         if let Some(ext) = Path::new(path.as_ref()).extension().and_then(|e| e.to_str()) { hint.with_extension(ext); }
         let source = MediaSourceStream::new(Box::new(file), Default::default());
-        let mut format = symphonia::default::get_probe().format(&hint, source, FormatOptions::default(), MetadataOptions::default()).ok()?.format;
+        let mut format = symphonia::default::get_probe().format(&hint, source, &FormatOptions::default(), &MetadataOptions::default()).ok()?.format;
         let track = format.default_track()?;
         let track_id = track.id;
         let sample_rate = track.codec_params.sample_rate?;
