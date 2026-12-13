@@ -48,6 +48,7 @@ val cargoNdkBuild by tasks.registering(Exec::class) {
     description = "Build the Rust audio_engine for Android ABIs using cargo-ndk."
     workingDir = rootProject.projectDir
     commandLine("cargo", "ndk", "-t", "arm64-v8a", "-t", "x86_64", "build", "--manifest-path", rustProjectDir.resolve("Cargo.toml").absolutePath, "--release")
+    workingDir = rustProjectDir
     inputs.dir(rustProjectDir)
     outputs.dir(rustJniLibsDir)
 }
