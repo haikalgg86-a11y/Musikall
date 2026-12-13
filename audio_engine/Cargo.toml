@@ -1,0 +1,17 @@
+[package]
+name = "audio_engine"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-only"
+
+[lib]
+name = "audio_engine"
+crate-type = ["staticlib"]
+
+[dependencies]
+jni = "0.21"
+lofty = "0.25"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+symphonia = { version = "0.5", features = ["all"] }
+crossbeam-queue = "0.3"
