@@ -28,6 +28,27 @@ jobs:
           gradle-version: '8.11.1'
       - name: Build debug APK
         run: gradle :app:assembleDebug
+      - name: Verify APK native libraries and exports
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          ndk="$ANDROID_SDK_ROOT/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          work="$RUNNER_TEMP/native-check"
+          mkdir -p "$work"
+          for abi in arm64-v8a x86_64; do
+            so="lib/$abi/libaaudio_bridge.so"
+            unzip -p "$apk" "$so" > "$work/libaaudio_bridge-$abi.so"
+            size=$(stat -c %s "$work/libaaudio_bridge-$abi.so")
+            echo "$so: $size bytes"
+            test "$size" -gt 1048576
+            "$ndk/llvm-nm" -D --defined-only "$work/libaaudio_bridge-$abi.so" > "$work/$abi.symbols"
+            grep -q 'Java_com_bitchord_player_MainActivity_nativeEngineStatus' "$work/$abi.symbols"
+            grep -q 'Java_com_bitchord_player_audio_RustDecoder_nativeOpen' "$work/$abi.symbols"
+            grep -q 'decoder_open' "$work/$abi.symbols"
+            grep -q 'decoder_decode_chunk' "$work/$abi.symbols"
+            echo "Verified JNI and Rust decoder exports for $abi"
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: bitchord-debug-apk
