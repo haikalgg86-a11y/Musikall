@@ -48,7 +48,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        System.loadLibrary("audio_engine")
+        System.loadLibrary("aaudio_bridge")
         bitPerfectSession = BitPerfectSession(this)
         usbDacManager = UsbDacManager(this) { capabilities ->
             runOnUiThread {

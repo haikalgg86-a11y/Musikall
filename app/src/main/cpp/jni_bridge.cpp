@@ -19,3 +19,5 @@ extern "C" JNIEXPORT jint JNICALL Java_com_bitchord_player_audio_AaudioSink_nati
 extern "C" JNIEXPORT jint JNICALL Java_com_bitchord_player_audio_AaudioSink_nativePause(JNIEnv*,jobject,jlong h){return h?sink_pause(h):-1;}
 extern "C" JNIEXPORT jint JNICALL Java_com_bitchord_player_audio_AaudioSink_nativeFlush(JNIEnv*,jobject,jlong h){return h?sink_flush(h):-1;}
 extern "C" JNIEXPORT jint JNICALL Java_com_bitchord_player_audio_AaudioSink_nativeStop(JNIEnv*,jobject,jlong h){return h?sink_stop(h):-1;}
+extern "C" JNIEXPORT jstring JNICALL Java_com_bitchord_player_MainActivity_nativeEngineStatus(JNIEnv*e,jobject){return e->NewStringUTF("Rust decoder + AAudio bridge loaded");}
+extern "C" JNIEXPORT jstring JNICALL Java_com_bitchord_player_MainActivity_nativeParseAudioMetadata(JNIEnv*e,jobject,jstring){return e->NewStringUTF("{\"error\":\"Metadata JNI is not connected in this playback build\"}");}
